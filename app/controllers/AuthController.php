@@ -21,6 +21,7 @@ class AuthController {
 
             $user = $this->userModel->authenticate($username, $password);
             if ($user) {
+                session_regenerate_id(true);
                 $_SESSION['user'] = [
                     'username' => $user['username'],
                     'role'     => $user['role']
